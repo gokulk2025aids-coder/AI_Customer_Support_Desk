@@ -2,6 +2,11 @@
 
 A full-stack **AI Customer Support Desk** built with **Node.js, Express, MongoDB Atlas, Redis Cloud, Google Gemini, simple FAQ RAG, and React + Vite + Tailwind CSS**.
 
+## Live Deployment
+
+- **Frontend (Vercel)**: https://ai-customer-support-desk-puce.vercel.app/
+- **Backend API & Health Check (Render)**: https://ai-customer-support-desk-0so2.onrender.com/api/health
+
 ## Features
 
 - **Operations Dashboard**: Live metrics (Total, Open, In Progress, Resolved, Critical Priority tickets), status distribution, priority breakdown, and recent ticket feed.
@@ -64,7 +69,7 @@ flowchart LR
 2. **TF-IDF Relevance Scoring**: Computes inverse document frequency across MongoDB FAQs and weights matches across `title`, `question`, `category`, and `answer`.
 3. **Top-3 Selection & Threshold**: Filters FAQs above `RAG_MIN_RELEVANCE_SCORE` (default `0.15`) and selects the top 3 matches.
 4. **Redis Caching**: Caches retrieval results (`rag:faq:<hash>`) for 300s and invalidates all `rag:faq:*` keys whenever FAQs change.
-5. **Grounded Gemini Generation / Safe Fallback**: Sends retrieved FAQ context to Gemini (`gemini-2.5-flash` by default). If no FAQ meets the threshold, returns a safe fallback message without calling Gemini to invent product facts.
+5. **Grounded Gemini Generation / Safe Fallback**: Sends retrieved FAQ context to Gemini (`gemini-3.5-flash-lite` by default). If no FAQ meets the threshold, returns a safe fallback message without calling Gemini to invent product facts.
 
 ## API Endpoints
 
@@ -139,7 +144,7 @@ docker run -p 5000:5000 --env-file .env ai-customer-support-desk
 
 ### Render (Backend + Bundled App)
 - Connect your GitHub repository to a **Render Web Service**.
-- **Build Command**: `npm install && npm run build`
+- **Build Command**: `npm install --include=dev && npm run build`
 - **Start Command**: `npm start`
 - **Health Check Path**: `/api/health`
 - Add environment variables: `MONGODB_URI`, `REDIS_URL`, `GEMINI_API_KEY`, `CLIENT_URL`, `NODE_ENV=production`.

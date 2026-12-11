@@ -4,7 +4,7 @@ const { GoogleGenAI } = require('@google/genai');
 const { Ticket } = require('./db');
 const { retrieveRelevantFaqs } = require('./rag');
 
-const DEFAULT_MODEL = 'gemini-2.5-flash';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 
 function createGeminiClient() {
   const apiKey = process.env.GEMINI_API_KEY;
